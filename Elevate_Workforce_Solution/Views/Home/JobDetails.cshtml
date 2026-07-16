@@ -1,0 +1,119 @@
+@model Elevate_Workforce_Solution.Models.JobDescriptionViewModel
+@{
+    ViewData["Title"] = "Job Details";
+    Layout = "~/Views/Shared/_HomePageLayout.cshtml";
+    var item = Model.JobDescriptionList.FirstOrDefault();
+}
+
+<div class="container-xxl py-5 page-header mb-5 job-detail-header">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Job Details</h1>
+        <p class="text-white-50 mb-0">Review the full vacancy information and submit your application details.</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="container">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="container">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+}
+
+@if (item == null)
+{
+    <div class="container py-5"><div class="empty-state p-5"><h3>Job not found</h3><p>The selected job may have been removed or is no longer available.</p><a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Jobs</a></div></div>
+}
+else
+{
+    var logo = string.IsNullOrWhiteSpace(item.VendorImage) ? Url.Content("~/Content/img/com-logo-1.jpg") : item.VendorImage.Replace(" ~", "").Replace("~", "");
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gy-5 gx-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center mb-5 detail-title-card">
+                        <img class="flex-shrink-0 img-fluid border rounded" src="@logo" alt="@item.VendorName logo" style="width: 90px; height: 90px; object-fit:cover;">
+                        <div class="text-start ps-4">
+                            <span class="section-badge">@item.VendorName</span>
+                            <h3 class="mb-3">@item.JobType</h3>
+                            <span class="text-truncate me-3"><i class="fa fa-map-marker-alt text-primary me-2"></i>@item.JobLocation</span>
+                            <span class="text-truncate me-3"><i class="far fa-clock text-primary me-2"></i>@item.EmployeeType</span>
+                            <span class="text-truncate me-0"><i class="far fa-money-bill-alt text-primary me-2"></i>@item.OfferedSalary</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-5 detail-section">
+                        <h4 class="mb-3">Job Description</h4>
+                        <p>@item.JobWorkDescription</p>
+                        <h4 class="mb-3">Experience Required</h4>
+                        <p>@item.ExperienceRequired</p>
+                        <h4 class="mb-3">Education Level</h4>
+                        <p>@item.EducationLevel</p>
+                        <h4 class="mb-3">Other Specifications</h4>
+                        <p>@item.OtherSpecification</p>
+                    </div>
+
+                    <div class="apply-card">
+                        <h4 class="mb-4">Apply for this Job</h4>
+                        <form asp-controller="Home" asp-action="Apply" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="JobDescriptionId" value="@item.JobDescriptionId" />
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="FullName" class="form-control" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="EmailAddress" class="form-control" placeholder="Enter your email" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" name="PhoneNumber" class="form-control" placeholder="Enter your phone number" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label">Upload CV</label>
+                                    <input type="file" name="resumeFile" class="form-control bg-white" accept=".pdf,.doc,.docx">
+                                    <small class="text-muted">Allowed file types: PDF, DOC, DOCX</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Short Cover Letter</label>
+                                    <textarea name="CoverLetter" class="form-control" rows="5" placeholder="Write a short message about why you are suitable for this job" required></textarea>
+                                </div>
+                                <div class="col-12"><button class="btn btn-primary w-100" type="submit">Submit Application</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bg-light rounded p-5 mb-4 wow slideInUp job-summary-card" data-wow-delay="0.1s">
+                        <h4 class="mb-4">Job Summary</h4>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Published On: @item.CreatedDate.ToShortDateString()</p>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Vacancy: @item.VacancyNo Position(s)</p>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Level: @item.Level</p>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Job Nature: @item.EmployeeType</p>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Salary: @item.OfferedSalary</p>
+                        <p><i class="fa fa-angle-right text-primary me-2"></i>Location: @item.JobLocation</p>
+                        <p class="m-0"><i class="fa fa-angle-right text-primary me-2"></i>Deadline: @item.DeadLine.ToShortDateString()</p>
+                    </div>
+                    <div class="bg-light rounded p-5 wow slideInUp job-summary-card" data-wow-delay="0.2s">
+                        <h4 class="mb-4">Company Detail</h4>
+                        <p class="m-0">@item.VendorName is a registered employer using Elevate Workforce Solutions to publish transparent job opportunities for qualified candidates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

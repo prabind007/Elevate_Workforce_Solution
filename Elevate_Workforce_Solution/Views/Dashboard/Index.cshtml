@@ -1,0 +1,48 @@
+@model Elevate_Workforce_Solution.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dashboard-hero">
+    <div>
+        <span class="section-badge">Admin Panel</span>
+        <h1>Elevate Workforce Dashboard</h1>
+        <p>Manage companies, categories and job listings from one place.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="JobDescription" asp-action="Create"><i class="fa fa-plus me-2"></i>Post New Job</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6"><div class="admin-stat-card"><i class="fa fa-handshake"></i><strong>@Model.VendorCount</strong><span>Registered Companies</span></div></div>
+    <div class="col-lg-3 col-md-6"><div class="admin-stat-card"><i class="fa fa-briefcase"></i><strong>@Model.JobListingCount</strong><span>Job Listings</span></div></div>
+    <div class="col-lg-3 col-md-6"><div class="admin-stat-card"><i class="fa fa-layer-group"></i><strong>@ViewBag.CategoryCount</strong><span>Job Categories</span></div></div>
+    <div class="col-lg-3 col-md-6"><div class="admin-stat-card"><i class="fa fa-file-alt"></i><strong>@ViewBag.ApplicationCount</strong><span>Applications</span></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <h3>Company Management</h3>
+            <p>Add and manage companies that can publish vacancies on the portal.</p>
+            <a class="quick-action" asp-controller="Vendor" asp-action="Index"><i class="fa fa-list"></i>View Companies</a>
+            <a class="quick-action" asp-controller="Vendor" asp-action="Create"><i class="fa fa-building"></i>Add Company</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <h3>Job Management</h3>
+            <p>Create, update and review vacancy posts displayed on the public website.</p>
+            <a class="quick-action" asp-controller="JobDescription" asp-action="Index"><i class="fa fa-briefcase"></i>View Jobs</a>
+            <a class="quick-action" asp-controller="JobDescription" asp-action="Create"><i class="fa fa-plus-circle"></i>Create Job Listing</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <h3>Application Management</h3>
+            <p>Review submitted applications and update their status.</p>
+            <a class="quick-action" asp-controller="Applications" asp-action="Index"><i class="fa fa-file-alt"></i>View Applications</a>
+            <a class="quick-action" asp-controller="Category" asp-action="Index"><i class="fa fa-tags"></i>Manage Categories</a>
+        </div>
+    </div>
+</div>

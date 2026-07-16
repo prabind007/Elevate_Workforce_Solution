@@ -1,0 +1,62 @@
+@model Elevate_Workforce_Solution.Models.JobApplicationViewModel
+@{
+    ViewData["Title"] = "Application Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dashboard-hero">
+    <div>
+        <span class="section-badge">Application Details</span>
+        <h1>@Model.FullName</h1>
+        <p>Application for @Model.JobType at @Model.VendorName.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Index"><i class="fa fa-arrow-left me-2"></i>Back to Applications</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <h3>Applicant Information</h3>
+            <p><strong>Name:</strong> @Model.FullName</p>
+            <p><strong>Email:</strong> @Model.EmailAddress</p>
+            <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+            <p><strong>Applied Date:</strong> @Model.AppliedDate.ToString("yyyy-MM-dd HH:mm")</p>
+
+            <h4 class="mt-4">Cover Letter</h4>
+            <p>@Model.CoverLetter</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ResumeFileName))
+            {
+                <a class="btn btn-outline-primary" href="~/Files/Applications/@Model.ResumeFileName" target="_blank">Download CV</a>
+            }
+            else
+            {
+                <p class="text-muted">No CV file was uploaded.</p>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <h3>Job Information</h3>
+            <p><strong>Job:</strong> @Model.JobType</p>
+            <p><strong>Company:</strong> @Model.VendorName</p>
+            <p><strong>Category:</strong> @Model.CategoryName</p>
+            <p><strong>Location:</strong> @Model.JobLocation</p>
+            <p><strong>Salary:</strong> @Model.OfferedSalary</p>
+            <p><strong>Current Status:</strong> <span class="badge bg-primary">@Model.ApplicationStatus</span></p>
+
+            <form asp-action="UpdateStatus" method="post" class="mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.JobApplicationId" />
+                <label class="form-label">Update Status</label>
+                <select name="applicationStatus" class="form-control mb-3">
+                    <option value="Pending" selected='@(Model.ApplicationStatus == "Pending" ? "selected" : null)'>Pending</option>
+                    <option value="Reviewed" selected='@(Model.ApplicationStatus == "Reviewed" ? "selected" : null)'>Reviewed</option>
+                    <option value="Shortlisted" selected='@(Model.ApplicationStatus == "Shortlisted" ? "selected" : null)'>Shortlisted</option>
+                    <option value="Rejected" selected='@(Model.ApplicationStatus == "Rejected" ? "selected" : null)'>Rejected</option>
+                </select>
+                <button type="submit" class="btn btn-primary w-100">Update Status</button>
+            </form>
+        </div>
+    </div>
+</div>

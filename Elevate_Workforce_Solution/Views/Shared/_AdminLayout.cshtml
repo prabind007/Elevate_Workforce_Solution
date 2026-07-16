@@ -1,0 +1,58 @@
+@using Microsoft.AspNetCore.Identity
+@using Elevate_Workforce_Solution.EntityModel
+@inject SignInManager<ApplicationIdentityUser> SignInManager
+@inject UserManager<ApplicationIdentityUser> UserManager
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Elevate Admin</title>
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="~/Content/css/style.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <a class="admin-brand" asp-controller="Home" asp-action="Index">Elevate<span>Admin</span></a>
+            <nav class="admin-menu">
+                <a asp-controller="Dashboard" asp-action="Index"><i class="fa fa-chart-pie"></i> Dashboard</a>
+                <a asp-controller="Organization" asp-action="Index"><i class="fa fa-building"></i> Organizations</a>
+                <a asp-controller="Vendor" asp-action="Index"><i class="fa fa-handshake"></i> Companies</a>
+                <a asp-controller="Category" asp-action="Index"><i class="fa fa-layer-group"></i> Categories</a>
+                <a asp-controller="JobDescription" asp-action="Index"><i class="fa fa-briefcase"></i> Job Listings</a>
+                <a asp-controller="Applications" asp-action="Index"><i class="fa fa-file-alt"></i> Applications</a>
+                <a asp-controller="Home" asp-action="Index"><i class="fa fa-globe"></i> Public Website</a>
+            </nav>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <h2>@(ViewData["Title"] ?? "Dashboard")</h2>
+                    <p>Manage jobs, employers and portal content from one place.</p>
+                </div>
+                <div class="admin-user">
+                    <img src="~/DashboardContent/images/admin.jpg" alt="Admin">
+                    <div>
+                        <strong>@(User.Identity?.Name ?? "Admin")</strong>
+                        <span>Elevate Workforce</span>
+                    </div>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Logout</button>
+                        </form>
+                    }
+                </div>
+            </header>
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

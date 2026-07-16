@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Elevate Workforce Solutions</title>
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="~/Content/css/style.css" rel="stylesheet">
+</head>
+<body class="account-body">
+    <div class="account-wrapper">
+        <div class="account-brand-panel">
+            <a asp-controller="Home" asp-action="Index" class="account-logo">Elevate<span>Workforce</span></a>
+            <h1>Digital recruitment for better opportunities in Nepal.</h1>
+            <p>Secure login, company job posting, transparent vacancy access and role-based dashboards.</p>
+            <div class="account-points">
+                <span><i class="fa fa-check"></i> MVC Architecture</span>
+                <span><i class="fa fa-check"></i> C# & ASP.NET</span>
+                <span><i class="fa fa-check"></i> SQL Server</span>
+            </div>
+        </div>
+        <main class="account-form-panel">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

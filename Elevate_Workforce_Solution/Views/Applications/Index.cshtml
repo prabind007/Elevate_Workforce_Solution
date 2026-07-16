@@ -1,0 +1,96 @@
+@model Elevate_Workforce_Solution.Models.JobApplicationViewModel
+@{
+    ViewData["Title"] = "Job Applications";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dashboard-hero">
+    <div>
+        <span class="section-badge">Application Management</span>
+        <h1>Job Applications</h1>
+        <p>View and manage applications submitted from the public job details page.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="JobDescription" asp-action="Index"><i class="fa fa-briefcase me-2"></i>View Jobs</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="admin-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Filter by Status</label>
+            <select name="status" class="form-control">
+                <option value="">All Applications</option>
+                <option value="Pending" selected='@(ViewBag.SelectedStatus == "Pending" ? "selected" : null)'>Pending</option>
+                <option value="Reviewed" selected='@(ViewBag.SelectedStatus == "Reviewed" ? "selected" : null)'>Reviewed</option>
+                <option value="Shortlisted" selected='@(ViewBag.SelectedStatus == "Shortlisted" ? "selected" : null)'>Shortlisted</option>
+                <option value="Rejected" selected='@(ViewBag.SelectedStatus == "Rejected" ? "selected" : null)'>Rejected</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+        </div>
+        <div class="col-md-3">
+            <a asp-action="Index" class="btn btn-outline-secondary w-100">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Applicant</th>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.JobApplicationList.Any())
+                {
+                    foreach (var item in Model.JobApplicationList)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.FullName</strong><br />
+                                <small>@item.EmailAddress</small>
+                            </td>
+                            <td>@item.JobType</td>
+                            <td>@item.VendorName</td>
+                            <td>@item.PhoneNumber</td>
+                            <td><span class="badge bg-primary">@item.ApplicationStatus</span></td>
+                            <td>@item.AppliedDate.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.JobApplicationId">View</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4">No applications found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

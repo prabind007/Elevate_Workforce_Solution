@@ -1,0 +1,38 @@
+@model Elevate_Workforce_Solution.Models.JobDescriptionViewModel
+@{
+    ViewData["Title"] = "Job Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="section-badge">Vacancy Information</span>
+            <h2 class="mb-0">Job Details</h2>
+        </div>
+        <a class="btn btn-outline-primary" asp-controller="JobDescription" asp-action="Index">Back to List</a>
+    </div>
+
+    @foreach (var item in Model.JobDescriptionList)
+    {
+        <div class="job-detail-grid">
+            <div><label>Company</label><strong>@item.VendorName</strong></div>
+            <div><label>Category</label><strong>@item.CategoryName</strong></div>
+            <div><label>Job Title</label><strong>@item.JobType</strong></div>
+            <div><label>Level</label><strong>@item.Level</strong></div>
+            <div><label>Vacancy</label><strong>@item.VacancyNo</strong></div>
+            <div><label>Employee Type</label><strong>@item.EmployeeType</strong></div>
+            <div><label>Location</label><strong>@item.JobLocation</strong></div>
+            <div><label>Salary</label><strong>@item.OfferedSalary</strong></div>
+            <div><label>Deadline</label><strong>@item.DeadLine.ToShortDateString()</strong></div>
+            <div><label>Education Level</label><strong>@item.EducationLevel</strong></div>
+        </div>
+        <hr />
+        <h4>Experience Required</h4>
+        <p>@item.ExperienceRequired</p>
+        <h4>Other Specification</h4>
+        <p>@item.OtherSpecification</p>
+        <h4>Job Work Description</h4>
+        <p>@item.JobWorkDescription</p>
+    }
+</div>
